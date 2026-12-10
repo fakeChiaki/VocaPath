@@ -4,7 +4,7 @@ describe('E2E-03 Intentar registrarse sin datos mínimos', () => {
     cy.task('db:reset')
   })
 
-  it('el formulario vacío no se envía', () => {
+  it('no se crea la cuenta ni con el formulario vacío ni con un registro incompleto a la API', () => {
     cy.intercept('POST', '**/auth/register').as('register')
 
     cy.step('Paso 1: Abre el formulario de registro')
@@ -20,11 +20,8 @@ describe('E2E-03 Intentar registrarse sin datos mínimos', () => {
     })
     cy.get('@register.all').should('have.length', 0)
     cy.task('db:countUsers').should('eq', 0)
-    cy.step('Fin del caso por la pantalla')
-  })
 
-  it('la API responde 400 a un registro incompleto', () => {
-    cy.step('Paso 1: Envía a la API un registro solo con el correo')
+    cy.step('Paso 4: Envía a la API un registro solo con el correo')
     cy.request({
       method: 'POST',
       url: 'http://localhost:3000/auth/register',
@@ -35,7 +32,7 @@ describe('E2E-03 Intentar registrarse sin datos mínimos', () => {
       expect(response.body.message).to.be.an('array').and.not.be.empty
     })
 
-    cy.step('Paso 2: No se creó ningún usuario')
+    cy.step('Paso 5: No se creó ningún usuario')
     cy.task('db:countUsers').should('eq', 0)
     cy.step('Fin del escenario E2E-03')
   })
