@@ -78,7 +78,7 @@ const rows = computed<ComparisonRow[]>(() => {
       <div class="rounded-[18px] border border-line bg-white p-4">
         <CareerSearchBar v-model="search" placeholder="Buscar carrera…" class="mb-3.5" />
         <div class="mb-2.5 flex items-center justify-between">
-          <span class="text-xs font-semibold text-slate-400">{{ compare.count }} / 2 selected</span>
+          <span class="text-xs font-semibold text-slate-400">{{ compare.count }} / 2 seleccionadas</span>
           <button
             v-if="compare.count > 0"
             class="cursor-pointer border-none bg-transparent text-xs font-semibold text-rose-600"
