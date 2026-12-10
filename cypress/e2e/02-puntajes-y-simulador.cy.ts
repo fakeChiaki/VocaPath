@@ -49,6 +49,7 @@ describe('E2E-02 Ingresar puntajes y simular la postulación', () => {
     cy.contains('Tu puntaje ponderado').next().should('have.text', '712.5')
     cy.contains('Puntaje de corte').next().should('have.text', '705.4')
     cy.contains('Diferencia').next().should('have.text', '+7.1')
+    cy.wait(2000, { log: false })
     cy.step('Fin del escenario E2E-02')
   })
 })

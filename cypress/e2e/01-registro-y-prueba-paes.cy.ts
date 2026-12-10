@@ -3,12 +3,12 @@
 describe('E2E-01 Crear cuenta y rendir la prueba tipo PAES', () => {
   const student = { name: 'Estudiante E2E', email: 'estudiante.e2e@vocapath.test', password: 'Clave1234' }
 
-  // 3 respuestas correctas y 1 incorrecta (la última).
+  // En el orden en que aparecen en la prueba: 1 incorrecta (la primera) y 3 correctas.
   const answers: [string, string][] = [
-    ['¿Cuál es la función del conector "no obstante"?', 'Expresar contraste'],
-    ['Un texto argumentativo busca principalmente:', 'Convencer al lector'],
-    ['La idea principal de un párrafo suele estar en:', 'La oración temática'],
     ['"Sinónimo" significa palabra de significado:', 'Opuesto'],
+    ['La idea principal de un párrafo suele estar en:', 'La oración temática'],
+    ['Un texto argumentativo busca principalmente:', 'Convencer al lector'],
+    ['¿Cuál es la función del conector "no obstante"?', 'Expresar contraste'],
   ]
 
   beforeEach(() => {
@@ -43,13 +43,15 @@ describe('E2E-01 Crear cuenta y rendir la prueba tipo PAES', () => {
 
     cy.step('Paso 5: Responde las 4 preguntas (3 correctas)')
     for (const [question, option] of answers) {
+      cy.contains(question).scrollIntoView({ duration: 600, offset: { top: -150, left: 0 } })
       cy.contains(question).parent().contains('button', option).click()
       cy.wait(800, { log: false })
     }
     cy.contains('4 de 4 respondidas').should('be.visible')
 
     cy.step('Paso 6: Finaliza la prueba y revisa el resultado')
-    cy.contains('button', 'Finalizar y ver resultados').click()
+    cy.contains('button', 'Finalizar y ver resultados').scrollIntoView({ duration: 600 }).click()
+    cy.scrollTo('top', { duration: 600, ensureScrollable: false })
 
     // 450 + 3/4 * 550 = 862,5 -> 863
     cy.contains('Respuestas correctas: 3 / 4').should('be.visible')
@@ -65,6 +67,7 @@ describe('E2E-01 Crear cuenta y rendir la prueba tipo PAES', () => {
     cy.get('nav').contains('a', 'Mis Puntajes').click()
     cy.contains('span', /^Comp\. Lectora$/).parent().parent().find('input').should('have.value', '863')
     cy.contains('Revisar respuestas correctas e incorrectas').should('be.visible')
+    cy.wait(2000, { log: false })
     cy.step('Fin del escenario E2E-01')
   })
 })
