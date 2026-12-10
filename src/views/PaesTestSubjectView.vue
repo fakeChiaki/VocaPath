@@ -116,6 +116,11 @@ function choose(questionId: string, option: number) {
 
 async function submit() {
   if (!canSubmit.value || !subject.value) return
+  const current = scores.values[subject.value]
+  if (current != null && !scores.hasAttempt(subject.value)) {
+    const ok = window.confirm(`Ya registraste ${current} puntos en esta materia. Al terminar la prueba, tu puntaje será reemplazado por el resultado. ¿Continuar?`)
+    if (!ok) return
+  }
   submitting.value = true
   error.value = ''
   try {

@@ -1,7 +1,7 @@
 import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
 import { api, refreshAccessToken } from '@/api/client'
-import { setAccessToken } from '@/api/session'
+import { hasSessionHint, setAccessToken, setSessionHint } from '@/api/session'
 import { useFavoritesStore } from '@/stores/favorites'
 import { useScoresStore } from '@/stores/scores'
 
@@ -30,9 +30,14 @@ export const useAuthStore = defineStore('auth', () => {
 
   async function init() {
     if (ready.value) return
+    if (!hasSessionHint()) {
+      ready.value = true
+      return
+    }
     try {
       user.value = userFromToken(await refreshAccessToken(false))
     } catch {
+      setSessionHint(false)
       user.value = null
     }
     ready.value = true
@@ -45,11 +50,13 @@ export const useAuthStore = defineStore('auth', () => {
   async function login(email: string, password: string) {
     const { data } = await api.post<{ accessToken: string; user: AuthUser }>('/auth/login', { email, password })
     setAccessToken(data.accessToken)
+    setSessionHint(true)
     user.value = data.user
   }
 
   function clear() {
     setAccessToken(null)
+    setSessionHint(false)
     user.value = null
     useFavoritesStore().reset()
     useScoresStore().reset()
