@@ -46,7 +46,7 @@ function toggleFav(e: Event, id: string) {
       </span>
       <div>
         <h1 class="font-display text-3xl font-bold tracking-tight">{{ university.fullName }}</h1>
-        <div class="text-sm text-slate-500">📍 {{ university.city }}</div>
+        <div class="text-sm text-slate-500">{{ university.city }}</div>
       </div>
     </div>
 

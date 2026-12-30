@@ -8,45 +8,33 @@ const catalog = useCatalogStore()
 
 const features = [
   {
-    icon: '🧭',
     title: 'Test Vocacional',
     desc: 'Descubre qué carreras encajan con tus gustos y fortalezas.',
-    tint: '#e7f0ff',
     to: '/test-vocacional',
   },
   {
-    icon: '✏️',
     title: 'Prueba tipo PAES',
     desc: 'Practica con preguntas reales por materia y revisa tus respuestas.',
-    tint: '#e0f2fe',
     to: '/prueba-paes',
   },
   {
-    icon: '🎓',
     title: 'Carreras y Mallas',
     desc: 'Explora puntajes, ponderaciones y perfiles de cada carrera.',
-    tint: '#ede9fe',
     to: '/carreras',
   },
   {
-    icon: '⚖️',
     title: 'Comparar Carreras',
     desc: 'Pon dos carreras lado a lado y decide con datos.',
-    tint: '#fef3c7',
     to: '/comparar',
   },
   {
-    icon: '📊',
     title: 'Mis Puntajes',
     desc: 'Guarda y administra tus puntajes por materia.',
-    tint: '#dcfce7',
     to: '/puntajes',
   },
   {
-    icon: '🚀',
     title: 'Simulador de Postulación',
     desc: 'Calcula si alcanzas el puntaje de corte de tu carrera.',
-    tint: '#ffe4e6',
     to: '/simulador',
   },
 ]
@@ -57,7 +45,7 @@ const features = [
     <div class="grid grid-cols-1 items-center gap-12 py-6 pb-14 lg:grid-cols-[1.15fr_0.85fr]">
       <div>
         <span class="inline-flex items-center gap-2 rounded-full bg-[#e7f0ff] px-3.5 py-1.75 text-[13px] font-semibold text-blue-600">
-          🎓 Orientación vocacional · 3° y 4° medio
+          Orientación vocacional · 3° y 4° medio
         </span>
         <h1 class="mt-5 font-display text-[54px] leading-[1.05] font-extrabold tracking-tight">
           Elige tu carrera<br />
@@ -153,13 +141,7 @@ const features = [
         :to="f.to"
         class="rounded-[18px] border border-line bg-white p-5.5 text-left transition-all duration-150 hover:-translate-y-0.75 hover:border-blue-200 hover:shadow-xl hover:shadow-slate-900/10"
       >
-        <span
-          class="flex size-11.5 items-center justify-center rounded-[13px] text-[22px]"
-          :style="{ background: f.tint }"
-        >
-          {{ f.icon }}
-        </span>
-        <div class="mt-3.5 mb-1.5 font-display text-[16.5px] font-bold">{{ f.title }}</div>
+        <div class="mb-1.5 font-display text-[16.5px] font-bold">{{ f.title }}</div>
         <div class="text-sm leading-relaxed text-slate-500">{{ f.desc }}</div>
       </RouterLink>
     </div>

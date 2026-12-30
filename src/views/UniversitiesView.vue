@@ -40,7 +40,7 @@ function openUniversity(id: string) {
           {{ u.name }}
         </span>
         <div class="mt-4.5 mb-1 font-display text-xl font-bold">{{ u.fullName }}</div>
-        <div class="mb-4.5 text-[13.5px] text-slate-500">📍 {{ u.city }}</div>
+        <div class="mb-4.5 text-[13.5px] text-slate-500">{{ u.city }}</div>
         <div
           class="inline-flex items-center gap-2 rounded-full bg-[#eff6ff] px-3.5 py-1.75 text-[13px] font-semibold text-blue-600"
         >

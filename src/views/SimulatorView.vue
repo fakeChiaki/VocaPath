@@ -108,7 +108,6 @@ const barCutoff = computed(() => `${Math.min(100, (cutoff.value / 1100) * 100)}%
         v-else-if="result?.status === 'cutoff_unavailable'"
         class="rounded-[20px] border-[1.5px] border-slate-200 bg-slate-50 p-7.5 text-center"
       >
-        <div class="mb-2.5 text-[38px]">🔒</div>
         <div class="mb-1.5 font-display text-[19px] font-bold">Esta carrera no publica su puntaje de corte</div>
         <div class="text-[14.5px] text-slate-600">
           Sin ese dato no podemos comparar tu puntaje ponderado con el de <strong>{{ career.name }}</strong>.
@@ -121,7 +120,6 @@ const barCutoff = computed(() => `${Math.min(100, (cutoff.value / 1100) * 100)}%
           :class="admitted ? 'border-emerald-200 bg-emerald-50' : 'border-red-200 bg-red-50'"
         >
           <div class="mb-5 flex items-center gap-3.5">
-            <span class="text-[40px]">{{ admitted ? '🎉' : '📉' }}</span>
             <div>
               <div class="font-display text-2xl font-extrabold" :class="admitted ? 'text-emerald-700' : 'text-red-700'">
                 {{ admitted ? '¡Alcanzas el puntaje de corte!' : 'Aún no alcanzas el corte' }}
@@ -187,7 +185,6 @@ const barCutoff = computed(() => `${Math.min(100, (cutoff.value / 1100) * 100)}%
         v-else-if="result?.status === 'missing_scores'"
         class="rounded-[20px] border-[1.5px] border-orange-200 bg-orange-50 p-7.5 text-center"
       >
-        <div class="mb-2.5 text-[38px]">📋</div>
         <div class="mb-1.5 font-display text-[19px] font-bold text-orange-900">Te faltan puntajes para simular</div>
         <div class="mb-4.5 text-[14.5px] text-orange-900">
           Para <strong>{{ career.name }}</strong> necesitas registrar:

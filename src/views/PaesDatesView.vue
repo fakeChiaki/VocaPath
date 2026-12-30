@@ -55,9 +55,6 @@ const STATUS_STYLES: Record<PaesDate['status'], string> = {
         class="flex items-center gap-5 py-5"
         :class="i < dates.length - 1 ? 'border-b border-slate-100' : ''"
       >
-        <span class="flex size-12.5 shrink-0 items-center justify-center rounded-[14px] bg-surface text-2xl">
-          {{ d.icon }}
-        </span>
         <div class="min-w-0 flex-1">
           <div class="mb-0.5 flex items-center gap-2.5">
             <span class="text-[11px] font-bold tracking-wide text-slate-400 uppercase">{{ d.phase }}</span>
