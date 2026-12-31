@@ -188,8 +188,7 @@ const barCutoff = computed(() => `${Math.min(100, (cutoff.value / 1100) * 100)}%
         <div class="mb-1.5 font-display text-[19px] font-bold text-orange-900">Te faltan puntajes para simular</div>
         <div class="mb-4.5 text-[14.5px] text-orange-900">
           Para <strong>{{ career.name }}</strong> necesitas registrar:
-          <strong>{{ missingLabels.join(', ') }}</strong
-          >.
+          <strong>{{ missingLabels.join(', ').replace(/\.?$/, '.') }}</strong>
         </div>
         <RouterLink
           to="/puntajes"

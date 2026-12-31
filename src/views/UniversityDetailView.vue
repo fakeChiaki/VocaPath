@@ -39,7 +39,7 @@ function toggleFav(e: Event, id: string) {
 
     <div class="mb-6 flex items-center gap-4.5">
       <span
-        class="flex size-16 items-center justify-center rounded-[18px] font-display text-xl font-extrabold text-white"
+        class="flex h-16 min-w-16 shrink-0 items-center px-3 justify-center rounded-[18px] font-display text-xl font-extrabold text-white"
         :style="{ background: university.color }"
       >
         {{ university.name }}

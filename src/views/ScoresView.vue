@@ -22,7 +22,14 @@ function onChange(factor: ScoreFactor, e: Event) {
     if (scores.values[factor] != null) scores.remove(factor)
     return
   }
-  scores.set(factor, Number(input.value))
+  const value = Number(input.value)
+  if (value < 100 || value > 1000) {
+    scores.error = 'El puntaje debe estar entre 100 y 1000.'
+    input.value = String(scores.values[factor] ?? '')
+    return
+  }
+  scores.error = ''
+  scores.set(factor, value)
 }
 </script>
 

@@ -26,31 +26,33 @@ const scores = useScoresStore()
           Reintentar
         </button>
       </div>
-      <div
-        v-if="favorites.error"
-        class="mb-6 flex items-center justify-between gap-4 rounded-2xl border border-rose-200 bg-rose-50 px-5 py-4 text-sm text-rose-800"
-        role="alert"
-      >
-        <span>{{ favorites.error }}</span>
-        <button
-          class="cursor-pointer rounded-[10px] border-none bg-rose-600 px-3.5 py-2 text-[13px] font-semibold text-white"
-          @click="favorites.error = ''"
+      <div class="pointer-events-none fixed inset-x-4 bottom-4 z-50 mx-auto flex max-w-[640px] flex-col gap-3">
+        <div
+          v-if="favorites.error"
+          class="pointer-events-auto flex items-center justify-between gap-4 rounded-2xl border border-rose-200 bg-rose-50 px-5 py-4 text-sm text-rose-800 shadow-lg"
+          role="alert"
         >
-          Cerrar
-        </button>
-      </div>
-      <div
-        v-if="scores.error"
-        class="mb-6 flex items-center justify-between gap-4 rounded-2xl border border-rose-200 bg-rose-50 px-5 py-4 text-sm text-rose-800"
-        role="alert"
-      >
-        <span>{{ scores.error }}</span>
-        <button
-          class="cursor-pointer rounded-[10px] border-none bg-rose-600 px-3.5 py-2 text-[13px] font-semibold text-white"
-          @click="scores.error = ''"
+          <span>{{ favorites.error }}</span>
+          <button
+            class="cursor-pointer rounded-[10px] border-none bg-rose-600 px-3.5 py-2 text-[13px] font-semibold text-white"
+            @click="favorites.error = ''"
+          >
+            Cerrar
+          </button>
+        </div>
+        <div
+          v-if="scores.error"
+          class="pointer-events-auto flex items-center justify-between gap-4 rounded-2xl border border-rose-200 bg-rose-50 px-5 py-4 text-sm text-rose-800 shadow-lg"
+          role="alert"
         >
-          Cerrar
-        </button>
+          <span>{{ scores.error }}</span>
+          <button
+            class="cursor-pointer rounded-[10px] border-none bg-rose-600 px-3.5 py-2 text-[13px] font-semibold text-white"
+            @click="scores.error = ''"
+          >
+            Cerrar
+          </button>
+        </div>
       </div>
       <RouterView />
     </main>
