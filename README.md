@@ -37,6 +37,54 @@ Variable de entorno:
 
 El backend debe permitir el origen del frontend (`FRONTEND_URL=http://localhost:5173` en su `.env`).
 
+## Pruebas end-to-end (Cypress)
+
+Los escenarios están en `cypress/e2e/`. Usan una base de datos propia, `vocapath_e2e`, que **se vacía** durante las pruebas.
+
+### Preparación (una sola vez)
+
+En este repositorio, instalar el ejecutable de Cypress:
+
+```bash
+pnpm install
+pnpm exec cypress install
+```
+
+En **VocaPath-backend**, con su `.env` configurado, crear la base:
+
+```bash
+docker compose up -d postgres
+docker compose exec postgres sh -c 'createdb -U $POSTGRES_USER vocapath_e2e'
+```
+
+### Ejecución
+
+**Terminal 1, en VocaPath-backend.** Definir `DATABASE_URL` con la misma URL del `.env`, cambiando el nombre de la base a `vocapath_e2e`. La variable de la terminal tiene prioridad sobre el `.env`.
+
+```powershell
+$env:DATABASE_URL = "<URL del .env terminada en /vocapath_e2e>"
+pnpm run db:migrate
+pnpm run db:seed
+pnpm run start
+```
+
+En bash se usa `export DATABASE_URL="..."`. Cerrar esta terminal al terminar, para no seguir apuntando a la base de pruebas.
+
+**Terminal 2, en este repositorio:**
+
+```bash
+pnpm run dev
+```
+
+**Terminal 3, en este repositorio:**
+
+```bash
+pnpm run test:e2e         # ejecuta todos los escenarios y graba video en cypress/videos/
+pnpm run test:e2e:open    # abre la interfaz de Cypress para verlos paso a paso
+```
+
+El frontend debe estar en el puerto 5173 y la API en el 3000. Si el usuario o la clave de PostgreSQL no son los por defecto, definir además `E2E_DATABASE_URL` en la terminal 3.
+
 ## Estructura del proyecto
 
 ```

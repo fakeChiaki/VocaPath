@@ -34,7 +34,7 @@ function openUniversity(id: string) {
         @click="openUniversity(u.id)"
       >
         <span
-          class="flex size-14.5 items-center justify-center rounded-2xl font-display text-lg font-extrabold text-white"
+          class="flex h-14.5 w-fit min-w-14.5 items-center px-3 justify-center rounded-2xl font-display text-lg font-extrabold text-white"
           :style="{ background: u.color }"
         >
           {{ u.name }}

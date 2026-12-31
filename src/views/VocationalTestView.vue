@@ -184,7 +184,7 @@ const hiddenCount = computed(() => (result.value?.recommendedCareers.length ?? 0
           class="flex items-start gap-4.5 rounded-[18px] border border-line bg-white p-5.5 transition-all duration-150 hover:-translate-y-0.75 hover:border-blue-200 hover:shadow-xl hover:shadow-slate-900/10"
         >
           <span
-            class="flex size-11.5 shrink-0 items-center justify-center rounded-[13px] font-display text-[13px] font-extrabold text-white"
+            class="flex h-11.5 w-24 shrink-0 items-center justify-center rounded-[13px] font-display text-[13px] font-extrabold text-white"
             :style="{ background: catalog.universityColor(r.career.universityName) }"
           >
             {{ r.career.universityName }}
