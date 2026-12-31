@@ -170,7 +170,6 @@ const hiddenCount = computed(() => (result.value?.recommendedCareers.length ?? 0
 
     <template v-else>
       <div class="mb-6.5 text-center">
-        <div class="text-[48px]">🎉</div>
         <h1 class="mt-2 mb-1.5 font-display text-[32px] font-extrabold tracking-tight">Tus carreras recomendadas</h1>
         <p class="text-base text-slate-500">
           Según tus respuestas, tu mayor afinidad es con <strong class="text-blue-600">{{ topAreaLabel }}</strong>.

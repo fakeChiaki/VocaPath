@@ -6,7 +6,6 @@ defineProps<{ placeholder?: string }>()
 
 <template>
   <div class="flex max-w-[520px] items-center gap-3 rounded-[14px] border-[1.5px] border-line bg-white py-1 pr-1 pl-4.5">
-    <span class="text-lg text-slate-400">🔍</span>
     <input
       v-model="model"
       type="text"

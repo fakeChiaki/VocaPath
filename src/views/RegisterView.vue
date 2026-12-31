@@ -66,7 +66,7 @@ async function submit() {
         class="mt-1.5 mb-4 w-full rounded-[13px] border-[1.5px] border-[#cdd9ea] px-4 py-3 text-[15px] outline-none focus:border-blue-600"
       />
 
-      <label for="reg-password" class="text-[13px] font-semibold text-slate-500">Contraseña (mínimo 8 caracteres)</label>
+      <label for="reg-password" class="text-[13px] font-semibold text-slate-500">Contraseña (mínimo 8 caracteres, con letras y números)</label>
       <input
         id="reg-password"
         v-model="password"

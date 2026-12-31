@@ -26,7 +26,6 @@ const favCareers = computed<Career[]>(() =>
       v-if="favCareers.length === 0"
       class="rounded-[18px] border-2 border-dashed border-[#f3cdd6] bg-white px-6 py-16 text-center"
     >
-      <div class="mb-3 text-[42px]">💙</div>
       <div class="mb-1.5 font-display text-lg font-bold">Aún no tienes favoritas</div>
       <div class="mb-4.5 text-sm text-slate-500">Marca el ♥ en cualquier carrera para guardarla aquí.</div>
       <button

@@ -92,7 +92,7 @@ function goToSimulator() {
           rel="noopener noreferrer"
           class="mt-3.5 inline-flex items-center gap-2 rounded-[13px] border-[1.5px] border-[#cdd9ea] bg-white px-4.5 py-3 font-display text-[14.5px] font-semibold text-blue-600"
         >
-          📄 Ver malla curricular
+          Ver malla curricular
         </a>
 
         <h3 class="mt-7 mb-3.5 font-display text-lg font-bold">Ponderaciones de admisión</h3>
@@ -152,13 +152,13 @@ function goToSimulator() {
               class="cursor-pointer rounded-[13px] border-[1.5px] border-[#cdd9ea] bg-white px-4 py-3.25 font-display text-[15px] font-semibold text-slate-700"
               @click="goToCompare"
             >
-              ⚖️ Comparar carrera
+              Comparar carrera
             </button>
             <button
               class="cursor-pointer rounded-[13px] border-none bg-gradient-to-br from-blue-600 to-sky-500 px-4 py-3.25 font-display text-[15px] font-semibold text-white"
               @click="goToSimulator"
             >
-              🚀 Simular postulación
+              Simular postulación
             </button>
           </div>
         </div>

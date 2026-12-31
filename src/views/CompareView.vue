@@ -147,7 +147,6 @@ const rows = computed<ComparisonRow[]>(() => {
         </template>
 
         <div v-else class="rounded-[18px] border-2 border-dashed border-[#d6e0ee] bg-white px-6 py-16 text-center">
-          <div class="mb-3 text-[42px]">⚖️</div>
           <div class="mb-1.5 font-display text-lg font-bold">Selecciona 2 carreras para comparar</div>
           <div class="text-sm text-slate-500">Elige desde el listado de la izquierda. La comparación aparecerá aquí.</div>
         </div>
