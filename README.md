@@ -93,7 +93,7 @@ pnpm run test   # Vitest + Vue Test Utils (src/**/*.spec.ts)
 pnpm run test:cov   # con cobertura (coverage/)
 ```
 
-El CI analiza el proyecto en [SonarQube Cloud](https://sonarcloud.io/project/overview?id=fakeChiaki_VocaPath) en cada push a `main` y en los pull requests hacia `main` (requiere el secreto `SONAR_TOKEN`).
+El CI analiza el proyecto en [SonarQube Cloud](https://sonarcloud.io/project/overview?id=fakeChiaki_VocaPath) en cada push a `main` y en los pull requests hacia `main` (sin token guardado: se autentica con OIDC, *secretless analysis*).
 
 ## Integración continua
 
