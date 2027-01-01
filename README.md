@@ -90,7 +90,10 @@ El frontend debe estar en el puerto 5173 y la API en el 3000. Si el usuario o la
 ```bash
 pnpm run lint   # oxlint
 pnpm run test   # Vitest + Vue Test Utils (src/**/*.spec.ts)
+pnpm run test:cov   # con cobertura (coverage/)
 ```
+
+El CI analiza el proyecto en [SonarQube Cloud](https://sonarcloud.io/project/overview?id=fakeChiaki_VocaPath) en cada push a `main` y en los pull requests hacia `main` (requiere el secreto `SONAR_TOKEN`).
 
 ## Integración continua
 
