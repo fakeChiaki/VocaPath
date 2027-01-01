@@ -14,7 +14,7 @@ async function load() {
     const { data } = await api.get<PaesDate[]>('/paes-dates')
     dates.value = data
   } catch (e) {
-    error.value = errorMessage(e, 'No se pudieron load las fechas.')
+    error.value = errorMessage(e, 'No se pudieron cargar las fechas.')
   } finally {
     loading.value = false
   }

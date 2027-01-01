@@ -85,9 +85,16 @@ pnpm run test:e2e:open    # abre la interfaz de Cypress para verlos paso a paso
 
 El frontend debe estar en el puerto 5173 y la API en el 3000. Si el usuario o la clave de PostgreSQL no son los por defecto, definir además `E2E_DATABASE_URL` en la terminal 3.
 
+## Lint y pruebas de componentes
+
+```bash
+pnpm run lint   # oxlint
+pnpm run test   # Vitest + Vue Test Utils (src/**/*.spec.ts)
+```
+
 ## Integración continua
 
-`.github/workflows/ci.yml` compila el frontend y ejecuta las pruebas Cypress en cada pull request y en cada push a `develop` y `main`, levantando la API desde la rama de destino de VocaPath-backend. Los videos quedan como artefacto `cypress` de la ejecución.
+`.github/workflows/ci.yml` ejecuta lint, las pruebas de componentes, la compilación y las pruebas Cypress en cada pull request y en cada push a `develop` y `main`, levantando la API desde la rama de destino de VocaPath-backend. Los videos quedan como artefacto `cypress` de la ejecución.
 
 ## Estructura del proyecto
 
