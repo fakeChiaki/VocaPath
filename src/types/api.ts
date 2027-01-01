@@ -34,6 +34,11 @@ export interface Career {
   universityColor: string
 }
 
+export interface ComparedCareer extends Career {
+  /** Puntaje de corte propio menos el de la otra carrera; null si alguna no lo publica. */
+  cutoffDifference: number | null
+}
+
 export interface University {
   id: string
   name: string

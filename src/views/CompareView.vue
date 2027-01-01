@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref, watch } from 'vue'
+import { api } from '@/api/client'
 import type { ScoreFactor } from '@/types'
-import type { Career } from '@/types/api'
+import type { Career, ComparedCareer } from '@/types/api'
 import { SCORE_FACTORS, FACTOR_LABELS, formatScore, NO_DATA } from '@/utils/careers'
 import { useCatalogStore } from '@/stores/catalog'
 import { useCareerFilter } from '@/composables/useCareerFilter'
@@ -13,6 +14,31 @@ const catalog = useCatalogStore()
 const { search, filtered } = useCareerFilter()
 
 const selected = computed<Career[]>(() => compare.ids.map((id) => catalog.getCareer(id)).filter((c): c is Career => !!c))
+
+// La diferencia de corte la calcula la API; mientras no responda la fila queda como "No disponible".
+const differences = ref<Record<string, number | null>>({})
+
+watch(
+  () => compare.ids.join(','),
+  async (ids) => {
+    differences.value = {}
+    if (!compare.hasTwo) return
+    try {
+      const { data } = await api.get<ComparedCareer[]>(`/careers/compare?ids=${ids}`)
+      // Si la selección cambió mientras llegaba la respuesta, se descarta.
+      if (ids !== compare.ids.join(',')) return
+      differences.value = Object.fromEntries(data.map((c) => [c.id, c.cutoffDifference]))
+    } catch {
+      // Sin diferencia el resto de la comparación se muestra igual.
+    }
+  },
+  { immediate: true },
+)
+
+function formatDifference(value: number | null | undefined): string {
+  if (value == null) return NO_DATA
+  return `${value > 0 ? '+' : ''}${value.toFixed(1)}`
+}
 
 interface ComparisonRow {
   label: string
@@ -50,6 +76,8 @@ const rows = computed<ComparisonRow[]>(() => {
   const out: ComparisonRow[] = []
 
   out.push({ label: 'Puntaje de corte', a: formatScore(ca.cutoffScore), b: formatScore(cb.cutoffScore), aColor: NEUTRAL, bColor: NEUTRAL })
+
+  out.push({ label: 'Diferencia de corte', a: formatDifference(differences.value[ca.id]), b: formatDifference(differences.value[cb.id]), aColor: NEUTRAL, bColor: NEUTRAL })
 
   out.push({ label: 'Primer seleccionado', a: formatScore(ca.firstSelectedScore), b: formatScore(cb.firstSelectedScore), aColor: NEUTRAL, bColor: NEUTRAL })
 
