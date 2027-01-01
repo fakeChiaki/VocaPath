@@ -1,0 +1,96 @@
+name: CI
+
+on:
+  push:
+    branches: [develop, main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 11.5.2
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+        env:
+          CYPRESS_INSTALL_BINARY: 0
+      - run: pnpm run lint
+      - run: pnpm run test
+      - run: pnpm run build
+
+  e2e:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: vocapath
+          POSTGRES_PASSWORD: vocapath
+          POSTGRES_DB: vocapath_e2e
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U vocapath"
+          --health-interval 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://vocapath:vocapath@localhost:5432/vocapath_e2e
+      JWT_SECRET: ci-only-secret-not-used-anywhere-else
+      FRONTEND_URL: http://localhost:5173
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: frontend
+      # El backend se toma de la rama de destino del PR (o de la rama empujada).
+      - uses: actions/checkout@v7
+        with:
+          repository: fakeChiaki/VocaPath-backend
+          ref: ${{ github.base_ref || github.ref_name }}
+          path: backend
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 11.5.2
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Start API
+        working-directory: backend
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm run build
+          pnpm run db:migrate
+          pnpm run db:seed
+          node dist/main > api.log 2>&1 &
+      - name: Start web app
+        working-directory: frontend
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm run build
+          pnpm exec vite preview --port 5173 --strictPort > web.log 2>&1 &
+      - name: Wait for both servers
+        run: |
+          for url in http://localhost:3000 http://localhost:5173; do
+            timeout 60 sh -c "until curl -s -o /dev/null $url; do sleep 1; done"
+          done
+      - name: End-to-end tests
+        working-directory: frontend
+        run: pnpm run test:e2e
+      - name: Server logs
+        if: failure()
+        run: cat backend/api.log frontend/web.log
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: cypress
+          path: |
+            frontend/cypress/videos/
+            frontend/cypress/screenshots/
