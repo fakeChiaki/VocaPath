@@ -137,4 +137,14 @@ describe('HomeView', () => {
     expect(wrapper.text()).toContain('1universidades')
     expect(wrapper.text()).toContain('4pruebas PAES')
   })
+
+  it('el ejemplo de simulación no dice "Quedas" con un puntaje bajo el corte', async () => {
+    const { wrapper } = await mountAt(HomeView)
+    const text = wrapper.text()
+    const score = Number(text.match(/Tu puntaje ([\d.]+)/)![1])
+    const cutoff = Number(text.match(/Corte ([\d.]+)/)![1])
+
+    expect(text).toContain('Quedas')
+    expect(score).toBeGreaterThanOrEqual(cutoff)
+  })
 })
