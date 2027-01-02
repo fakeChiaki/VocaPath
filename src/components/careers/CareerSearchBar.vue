@@ -9,6 +9,7 @@ defineProps<{ placeholder?: string }>()
     <input
       v-model="model"
       type="text"
+      aria-label="Buscar carrera"
       :placeholder="placeholder ?? 'Buscar carrera por nombre…'"
       class="flex-1 border-none bg-transparent py-3 text-[15px] text-ink outline-none placeholder:text-slate-400"
     />

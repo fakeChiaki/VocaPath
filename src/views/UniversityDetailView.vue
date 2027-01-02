@@ -19,12 +19,12 @@ const universityCareers = computed(() => catalog.careers.filter((c) => c.univers
 const { search, filtered } = useCareerFilter(universityCareers)
 
 function openCareer(id: string) {
-  router.push(`/carreras/${id}`)
+  void router.push(`/carreras/${id}`)
 }
 
 function toggleFav(e: Event, id: string) {
   e.stopPropagation()
-  favorites.toggle(id)
+  void favorites.toggle(id)
 }
 </script>
 

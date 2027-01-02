@@ -12,7 +12,7 @@ setSessionExpiredHandler(() => {
   useAuthStore().clear()
   const current = router.currentRoute.value
   if (!current.meta.guestOnly && !current.meta.public) {
-    router.push({ name: 'login', query: { redirect: current.fullPath } })
+    void router.push({ name: 'login', query: { redirect: current.fullPath } })
   }
 })
 

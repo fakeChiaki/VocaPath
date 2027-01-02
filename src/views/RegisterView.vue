@@ -28,7 +28,7 @@ async function submit() {
       password: password.value,
       confirmPassword: confirmPassword.value,
     })
-    router.push({ name: 'login', query: { registered: '1' } })
+    void router.push({ name: 'login', query: { registered: '1' } })
   } catch (e) {
     error.value = errorMessage(e)
   } finally {

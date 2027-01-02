@@ -31,22 +31,22 @@ const weightRows = computed(() => (career.value ? weightedFactors(career.value) 
 const isFavorite = computed(() => (career.value ? favorites.has(career.value.id) : false))
 
 function goBack() {
-  router.push('/carreras')
+  void router.push('/carreras')
 }
 
 function toggleFav() {
-  if (career.value) favorites.toggle(career.value.id)
+  if (career.value) void favorites.toggle(career.value.id)
 }
 
 function goToCompare() {
   if (!career.value) return
   compare.toggle(career.value.id)
-  router.push('/comparar')
+  void router.push('/comparar')
 }
 
 function goToSimulator() {
   if (!career.value) return
-  router.push({ path: '/simulador', query: { career: career.value.id } })
+  void router.push({ path: '/simulador', query: { career: career.value.id } })
 }
 </script>
 
