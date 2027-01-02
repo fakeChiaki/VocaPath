@@ -15,7 +15,7 @@ Este repositorio es el **frontend**. Los datos (carreras, universidades, fechas,
 
 ## Requisitos
 
-- [Node.js](https://nodejs.org/) 20 o superior
+- [Node.js](https://nodejs.org/) 24 (la versión del CI; el mínimo es 22.12)
 - [pnpm](https://pnpm.io/) como gestor de paquetes (no usar npm ni yarn)
 - El **backend en ejecución** (por defecto en `http://localhost:3000`). Sus instrucciones están en el README del backend.
 
@@ -106,7 +106,7 @@ src/
 ├── api/              # Cliente Axios (interceptores, renovación del token) y sesión en memoria
 ├── components/       # Componentes reutilizables
 │   ├── careers/      # CareerCard, CareerSearchBar
-│   └── layout/       # AppNavbar, UnderConstruction
+│   └── layout/       # AppNavbar
 ├── composables/      # useCareerFilter (búsqueda de carreras)
 ├── router/           # Rutas y guard de autenticación
 ├── stores/           # Estado con Pinia (auth, catalog, favorites, scores, compare)
@@ -123,7 +123,15 @@ src/
 - Las carreras sin puntaje de corte publicado muestran "No publicado", y el simulador lo indica en vez de calcular.
 - El simulador, el test vocacional y la prueba tipo PAES calculan sus resultados en el backend.
 
-## Integrantes y reparto
+## Integrantes
+
+- Carlos Cienfuegos
+- Carlos Moris
+- Christopher Gallegos
+- Julio Contreras
+- Sebastián Ávila
+
+### Reparto inicial del frontend
 
 - **Sebastián Ávila** — Base del proyecto (router, stores, datos, componentes compartidos), Prueba tipo PAES, Mis Puntajes y Simulador de postulación.
 - **Carlos Cienfuegos** — Fechas PAES, Landing, Test Vocacional y Comparación de carreras
