@@ -12,12 +12,12 @@ const favorites = useFavoritesStore()
 const catalog = useCatalogStore()
 
 function openCareer() {
-  router.push(`/carreras/${props.career.id}`)
+  void router.push(`/carreras/${props.career.id}`)
 }
 
 function toggleFav(e: Event) {
   e.stopPropagation()
-  favorites.toggle(props.career.id)
+  void favorites.toggle(props.career.id)
 }
 </script>
 

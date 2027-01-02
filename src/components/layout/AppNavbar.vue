@@ -9,7 +9,7 @@ const favorites = useFavoritesStore()
 
 async function signOut() {
   await auth.logout()
-  router.push('/login')
+  void router.push('/login')
 }
 
 const navItems = [

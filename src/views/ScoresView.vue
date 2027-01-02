@@ -19,7 +19,7 @@ const factors: { key: ScoreFactor; icon: string }[] = [
 function onChange(factor: ScoreFactor, e: Event) {
   const input = e.target as HTMLInputElement
   if (input.value === '') {
-    if (scores.values[factor] != null) scores.remove(factor)
+    if (scores.values[factor] != null) void scores.remove(factor)
     return
   }
   const value = Number(input.value)
@@ -29,7 +29,7 @@ function onChange(factor: ScoreFactor, e: Event) {
     return
   }
   scores.error = ''
-  scores.set(factor, value)
+  void scores.set(factor, value)
 }
 </script>
 
@@ -46,11 +46,12 @@ function onChange(factor: ScoreFactor, e: Event) {
       <div v-for="f in factors" :key="f.key" class="rounded-[18px] border border-line bg-white px-5.5 py-5">
         <div class="mb-4 flex items-center gap-3">
           <span class="flex size-10.5 items-center justify-center rounded-xl bg-surface text-[21px]">{{ f.icon }}</span>
-          <span class="font-display text-base font-bold">{{ FACTOR_LABELS[f.key] }}</span>
+          <label :for="`score-${f.key}`" class="font-display text-base font-bold">{{ FACTOR_LABELS[f.key] }}</label>
         </div>
         <div class="flex items-center gap-2.5">
           <div class="flex flex-1 items-center rounded-xl border-[1.5px] border-line bg-surface px-3.5">
             <input
+              :id="`score-${f.key}`"
               type="number"
               min="100"
               max="1000"

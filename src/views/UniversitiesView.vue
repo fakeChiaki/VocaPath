@@ -15,7 +15,7 @@ const universities = computed(() =>
 )
 
 function openUniversity(id: string) {
-  router.push(`/universidades/${id}`)
+  void router.push(`/universidades/${id}`)
 }
 </script>
 

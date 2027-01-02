@@ -25,7 +25,7 @@ describe('E2E-02 Ingresar puntajes y simular la postulación', () => {
 
     cy.step('Paso 2: Ingresa NEM, Ranking, Comp. Lectora y Comp. Matemática')
     for (const [label, value] of scores) {
-      cy.contains('span', label).parent().parent().find('input').type(value, { delay: 150 }).blur()
+      cy.contains('label', label).parent().parent().find('input').type(value, { delay: 150 }).blur()
       cy.wait('@saveScore').its('response.statusCode').should('eq', 200)
       cy.wait(800, { log: false })
     }
