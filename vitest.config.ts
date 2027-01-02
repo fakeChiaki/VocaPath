@@ -10,6 +10,7 @@ export default mergeConfig(
         reporter: ['text', 'lcov', 'html'],
         include: ['src/**/*.{ts,vue}'],
         exclude: ['src/**/*.spec.ts', 'src/test/**', 'src/**/*.d.ts'],
+        thresholds: { statements: 70, branches: 70, functions: 70, lines: 70 },
       },
     },
   }),
