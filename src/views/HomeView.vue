@@ -92,15 +92,15 @@ const features = [
       <div class="relative">
         <div class="rounded-3xl border border-line bg-white p-6 shadow-[0_24px_48px_rgba(15,23,42,0.10)]">
           <div class="mb-4 flex items-center justify-between">
-            <span class="font-display text-base font-bold">Medicina · UFRO</span>
+            <span class="font-display text-base font-bold">Ejemplo: Medicina · UFRO</span>
             <span class="text-lg text-rose-600">♥</span>
           </div>
           <div class="mb-1.5 h-2 overflow-hidden rounded-full bg-[#eef2f7]">
             <div class="h-full w-[86%] rounded-full bg-gradient-to-r from-blue-600 to-sky-500"></div>
           </div>
           <div class="mb-4.5 flex justify-between text-xs text-slate-500">
-            <span>Tu puntaje 882</span>
-            <span>Corte 882.3</span>
+            <span>Tu puntaje 925</span>
+            <span>Corte 918.7</span>
           </div>
           <div class="grid grid-cols-2 gap-2.5">
             <div class="rounded-xl bg-surface p-3">
