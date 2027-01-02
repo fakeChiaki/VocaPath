@@ -3,7 +3,7 @@ import { computed, ref, watch } from 'vue'
 import { api } from '@/api/client'
 import type { ScoreFactor } from '@/types'
 import type { Career, ComparedCareer } from '@/types/api'
-import { SCORE_FACTORS, FACTOR_LABELS, formatScore, NO_DATA } from '@/utils/careers'
+import { SCORE_FACTORS, FACTOR_LABELS, formatScore, formatDecimal, NO_DATA } from '@/utils/careers'
 import { useCatalogStore } from '@/stores/catalog'
 import { useCareerFilter } from '@/composables/useCareerFilter'
 import { useCompareStore } from '@/stores/compare'
@@ -37,7 +37,7 @@ watch(
 
 function formatDifference(value: number | null | undefined): string {
   if (value == null) return NO_DATA
-  return `${value > 0 ? '+' : ''}${value.toFixed(1)}`
+  return `${value > 0 ? '+' : ''}${formatDecimal(value)}`
 }
 
 interface ComparisonRow {
