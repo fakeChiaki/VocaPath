@@ -21,7 +21,7 @@ async function submit() {
   try {
     await auth.login(email.value.trim(), password.value)
     const destination = typeof route.query.redirect === 'string' ? route.query.redirect : '/'
-    router.push(destination.startsWith('/') && !destination.startsWith('//') ? destination : '/')
+    void router.push(destination.startsWith('/') && !destination.startsWith('//') ? destination : '/')
   } catch (e) {
     error.value = errorMessage(e)
   } finally {

@@ -65,7 +65,7 @@ describe('E2E-01 Crear cuenta y rendir la prueba tipo PAES', () => {
 
     cy.step('Paso 8: El puntaje aparece en Mis Puntajes')
     cy.get('nav').contains('a', 'Mis Puntajes').click()
-    cy.contains('span', /^Comp\. Lectora$/).parent().parent().find('input').should('have.value', '863')
+    cy.contains('label', /^Comp\. Lectora$/).parent().parent().find('input').should('have.value', '863')
     cy.contains('Revisar respuestas correctas e incorrectas').should('be.visible')
     cy.wait(2000, { log: false })
     cy.step('Fin del escenario E2E-01')

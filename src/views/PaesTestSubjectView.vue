@@ -45,7 +45,7 @@ async function load() {
   answers.value = {}
   questions.value = []
   if (!subject.value) {
-    router.replace('/prueba-paes')
+    void router.replace('/prueba-paes')
     return
   }
   loading.value = true
@@ -54,7 +54,7 @@ async function load() {
       if (!isReview.value) return
       const latest = await latestScienceMention()
       if (!latest) error.value = 'No hay una prueba rendida para esta materia.'
-      else router.replace({ query: { review: '1', mention: latest } })
+      else void router.replace({ query: { review: '1', mention: latest } })
     } else if (isReview.value) {
       const { data } = await api.get<PaesAttemptResult>(`/paes-tests/attempts/${subject.value}`, { params: mentionParams() })
       result.value = data
@@ -74,7 +74,7 @@ async function load() {
 watch(() => [route.params.subject, route.query.review, route.query.mention], load, { immediate: true })
 
 function chooseMention(m: ScienceMention) {
-  router.push({ query: { mention: m } })
+  void router.push({ query: { mention: m } })
 }
 
 const items = computed(() =>
@@ -142,7 +142,7 @@ async function submit() {
 function retry() {
   window.scrollTo({ top: 0 })
   if (isReview.value) {
-    router.push({ query: mention.value ? { mention: mention.value } : {} })
+    void router.push({ query: mention.value ? { mention: mention.value } : {} })
     return
   }
   result.value = null
