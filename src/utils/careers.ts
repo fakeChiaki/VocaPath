@@ -26,8 +26,14 @@ export const AREA_LABELS: Record<string, string> = {
 export const NO_DATA = 'No disponible'
 export const NOT_PUBLISHED = 'No publicado'
 
+/** Un decimal, redondeando el medio hacia arriba; toFixed(1) muestra 591.05 como 591.0. */
+export function formatDecimal(value: number): string {
+  // toFixed(6) quita el ruido binario de las restas antes de redondear.
+  return Number(value.toFixed(6)).toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1, useGrouping: false })
+}
+
 export function formatScore(value: number | null, empty = NOT_PUBLISHED): string {
-  return value == null ? empty : value.toFixed(1)
+  return value == null ? empty : formatDecimal(value)
 }
 
 export function areaName(career: Career): string {

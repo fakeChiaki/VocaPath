@@ -3,7 +3,7 @@ import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { api, errorMessage } from '@/api/client'
 import type { SimulationResult } from '@/types/api'
-import { FACTOR_LABELS, factorLabel, factorValue, formatScore, requiredFactors } from '@/utils/careers'
+import { FACTOR_LABELS, factorLabel, factorValue, formatScore, formatDecimal, requiredFactors } from '@/utils/careers'
 import { useCatalogStore } from '@/stores/catalog'
 import { useScoresStore } from '@/stores/scores'
 
@@ -64,7 +64,7 @@ const breakdown = computed(() => {
       label: factorLabel(c, k),
       weight: `${c.weights[k]}%`,
       score: value,
-      contribution: ((c.weights[k] * value) / 100).toFixed(1),
+      contribution: formatDecimal((c.weights[k] * value) / 100),
     }
   })
 })
@@ -131,7 +131,7 @@ const barCutoff = computed(() => `${Math.min(100, (cutoff.value / 1100) * 100)}%
             <div class="flex-1 rounded-[14px] bg-white p-4">
               <div class="text-xs text-slate-500">Tu puntaje ponderado</div>
               <div class="font-display text-3xl font-extrabold" :class="admitted ? 'text-emerald-700' : 'text-red-700'">
-                {{ total.toFixed(1) }}
+                {{ formatDecimal(total) }}
               </div>
             </div>
             <div class="flex-1 rounded-[14px] bg-white p-4">
@@ -141,7 +141,7 @@ const barCutoff = computed(() => `${Math.min(100, (cutoff.value / 1100) * 100)}%
             <div class="flex-1 rounded-[14px] bg-white p-4">
               <div class="text-xs text-slate-500">Diferencia</div>
               <div class="font-display text-3xl font-extrabold" :class="admitted ? 'text-emerald-700' : 'text-red-700'">
-                {{ (difference >= 0 ? '+' : '') + difference.toFixed(1) }}
+                {{ (difference >= 0 ? '+' : '') + formatDecimal(difference) }}
               </div>
             </div>
           </div>
