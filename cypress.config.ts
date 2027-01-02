@@ -32,26 +32,64 @@ export default defineConfig({
     setupNodeEvents(on) {
       on('task', {
         // Deja la base sin usuarios ni catálogo. Conserva el banco de preguntas cargado con `pnpm run db:seed`.
-        'db:reset': () => withDb((sql) => sql`truncate users, universities restart identity cascade`.then(() => null)),
+        'db:reset': () => withDb((sql) => sql`truncate users, universities, paes_dates restart identity cascade`.then(() => null)),
 
         // Catálogo mínimo para el simulador (en desarrollo lo carga el scraper).
         'db:seedCatalog': () =>
           withDb(async (sql) => {
-            const [ufro] = await sql`
-              insert into universities (name, full_name, city, color, website_url)
-              values ('UFRO', 'Universidad de La Frontera', 'Temuco', '#2563eb', 'https://www.ufro.cl')
-              returning id`
+            const universities = [
+              { name: 'UFRO', fullName: 'Universidad de La Frontera', color: '#2563eb', url: 'https://www.ufro.cl' },
+              { name: 'UCT', fullName: 'Universidad Católica de Temuco', color: '#dc2626', url: 'https://www.uct.cl' },
+            ]
+            const ids: Record<string, string> = {}
+            for (const u of universities) {
+              const [row] = await sql`
+                insert into universities (name, full_name, city, color, website_url)
+                values (${u.name}, ${u.fullName}, 'Temuco', ${u.color}, ${u.url})
+                returning id`
+              ids[u.name] = row!.id
+            }
             const careers = [
-              { name: 'Ingeniería Civil Informática', code: '10001', cutoff: 705.4, weights: { nem: 20, ranking: 20, lectora: 25, matematica: 35 } },
-              { name: 'Medicina', code: '10002', cutoff: 882.3, weights: { nem: 10, ranking: 30, lectora: 15, matematica: 25, ciencias: 20 } },
+              { university: 'UFRO', name: 'Ingeniería Civil Informática', code: '10001', area: 'ingenieria', cutoff: 705.4, weights: { nem: 20, ranking: 20, lectora: 25, matematica: 35 } },
+              { university: 'UFRO', name: 'Medicina', code: '10002', area: 'salud', cutoff: 882.3, weights: { nem: 10, ranking: 30, lectora: 15, matematica: 25, ciencias: 20 } },
+              { university: 'UCT', name: 'Ingeniería Comercial', code: '20001', area: 'negocios', cutoff: 650, weights: { nem: 20, ranking: 30, lectora: 25, matematica: 25 } },
+              { university: 'UCT', name: 'Psicología', code: '20002', area: 'social', cutoff: null, weights: { nem: 20, ranking: 30, lectora: 30, matematica: 20 } },
             ]
             for (const c of careers) {
               await sql`
-                insert into careers (university_id, external_code, name, vacantes, cutoff_score, weights, source_url)
-                values (${ufro!.id}, ${c.code}, ${c.name}, 50, ${c.cutoff}, ${sql.json({ ...NO_WEIGHTS, ...c.weights })}, 'https://www.ufro.cl')`
+                insert into careers (university_id, external_code, name, area_code, vacantes, cutoff_score, weights, source_url)
+                values (${ids[c.university]!}, ${c.code}, ${c.name}, ${c.area}, 50, ${c.cutoff}, ${sql.json({ ...NO_WEIGHTS, ...c.weights })}, 'https://example.test')`
             }
             return null
           }),
+
+        'db:seedPaesDates': () =>
+          withDb(async (sql) => {
+            const dates = [
+              { title: 'Publicación de puntajes', phase: 'Resultados', startsIn: 90 },
+              { title: 'Inicio inscripción PAES', phase: 'Inscripción', startsIn: -30 },
+              { title: 'Comp. Lectora', phase: 'Rendición', startsIn: 10 },
+            ]
+            for (const d of dates) {
+              await sql`
+                insert into paes_dates (phase, title, date_start, date_end, date_label, status, icon, source_url)
+                values (${d.phase}, ${d.title}, current_date + ${d.startsIn}::int, current_date + ${d.startsIn}::int,
+                        to_char(current_date + ${d.startsIn}::int, 'DD-MM-YYYY'), 'Programado', '-', 'https://example.test')`
+            }
+            return null
+          }),
+
+        'db:favorites': (email: string) =>
+          withDb((sql) =>
+            sql`select c.name from user_favorites f join users u on u.id = f.user_id join careers c on c.id = f.career_id
+                where u.email = ${email} order by c.name`.then((rows) => rows.map((r) => r.name)),
+          ),
+
+        'db:vocationalAttempts': (email: string) =>
+          withDb((sql) =>
+            sql`select a.affinity from vocational_attempts a join users u on u.id = a.user_id
+                where u.email = ${email}`.then((rows) => rows.map((r) => r.affinity)),
+          ),
 
         // Consultas para verificar en la base el efecto de cada flujo.
         'db:findUser': (email: string) =>
